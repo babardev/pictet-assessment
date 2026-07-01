@@ -1,0 +1,262 @@
+{
+  "title": "Dragon Quest",
+  "author": "Edward Fireheart",
+  "difficulty": "HARD",
+  "sections": [
+    {
+      "id": 1,
+      "text": "You stand before the ancient Dragon's Keep. Smoke billows from the mountain peak, and the ground trembles beneath your feet. A weathered signpost points to two paths.",
+      "type": "BEGIN",
+      "options": [
+        {
+          "description": "Take the steep mountain path",
+          "gotoId": 100
+        },
+        {
+          "description": "Enter the dark forest trail",
+          "gotoId": 200
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "text": "The mountain path is treacherous. Loose rocks shift under your boots as you climb higher. You spot a cave entrance ahead.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Enter the cave cautiously",
+          "gotoId": 300
+        },
+        {
+          "description": "Continue climbing the exposed path",
+          "gotoId": 400,
+          "consequence": {
+            "type": "LOSE_HEALTH",
+            "value": "4",
+            "text": "A sudden rockslide grazes your arm."
+          }
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "text": "The forest is eerily silent. Twisted trees block most sunlight. You hear something large moving through the underbrush.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Hide behind a fallen tree",
+          "gotoId": 500
+        },
+        {
+          "description": "Draw your weapon and prepare to fight",
+          "gotoId": 600,
+          "consequence": {
+            "type": "LOSE_HEALTH",
+            "value": "3",
+            "text": "A wolf pack ambushes you from the shadows."
+          }
+        }
+      ]
+    },
+    {
+      "id": 300,
+      "text": "Inside the cave, glowing crystals illuminate ancient dragon paintings on the walls. A narrow tunnel leads deeper.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Follow the tunnel deeper",
+          "gotoId": 700
+        },
+        {
+          "description": "Examine the paintings for clues",
+          "gotoId": 800
+        }
+      ]
+    },
+    {
+      "id": 400,
+      "text": "You push through the rockslide area and reach a plateau. The dragon's lair is visible in the distance.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Sneak toward the lair",
+          "gotoId": 900
+        },
+        {
+          "description": "Rest and recover",
+          "gotoId": 1000,
+          "consequence": {
+            "type": "GAIN_HEALTH",
+            "value": "2",
+            "text": "The mountain air refreshes you."
+          }
+        }
+      ]
+    },
+    {
+      "id": 500,
+      "text": "You hide successfully. A massive dragon passes overhead, its wings casting a shadow that blots out the sky.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Wait for the dragon to pass",
+          "gotoId": 900
+        },
+        {
+          "description": "Follow the dragon from a distance",
+          "gotoId": 400
+        }
+      ]
+    },
+    {
+      "id": 600,
+      "text": "You fight off the wolves but they have alerted something larger. The ground shakes as heavy footsteps approach.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Climb a tree to escape",
+          "gotoId": 1100
+        },
+        {
+          "description": "Stand your ground",
+          "gotoId": 1200,
+          "consequence": {
+            "type": "LOSE_HEALTH",
+            "value": "5",
+            "text": "A troll's club smashes into your shield."
+          }
+        }
+      ]
+    },
+    {
+      "id": 700,
+      "text": "The tunnel opens into the dragon's treasure chamber. Gold and jewels sparkle everywhere, but the dragon sleeps atop the largest pile.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Steal a small gem and flee",
+          "gotoId": 1300
+        },
+        {
+          "description": "Attempt to slay the sleeping dragon",
+          "gotoId": 1400,
+          "consequence": {
+            "type": "LOSE_HEALTH",
+            "value": "8",
+            "text": "The dragon awakens and breathes fire!"
+          }
+        }
+      ]
+    },
+    {
+      "id": 800,
+      "text": "The paintings tell of a dragon's weakness: a magical sword hidden in a shrine nearby.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Search for the shrine",
+          "gotoId": 1500
+        }
+      ]
+    },
+    {
+      "id": 900,
+      "text": "You approach the dragon's lair. The beast is awake and waiting. 'Another hero seeking glory?' it rumbles.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Negotiate with the dragon",
+          "gotoId": 1600
+        },
+        {
+          "description": "Attack immediately",
+          "gotoId": 1400,
+          "consequence": {
+            "type": "LOSE_HEALTH",
+            "value": "6",
+            "text": "The dragon's tail swipes you across the chamber."
+          }
+        }
+      ]
+    },
+    {
+      "id": 1000,
+      "text": "Rested and recovered, you feel ready to face the dragon.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "March to the lair",
+          "gotoId": 900
+        }
+      ]
+    },
+    {
+      "id": 1100,
+      "text": "From the treetop, you spot the dragon's lair and a hidden back entrance.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Use the back entrance",
+          "gotoId": 700
+        }
+      ]
+    },
+    {
+      "id": 1200,
+      "text": "You defeat the troll but are wounded. You find a healing potion in its pouch.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Drink the potion",
+          "gotoId": 1000,
+          "consequence": {
+            "type": "GAIN_HEALTH",
+            "value": "4",
+            "text": "The potion restores your vitality."
+          }
+        }
+      ]
+    },
+    {
+      "id": 1300,
+      "text": "You escape with a gem worth a fortune. The dragon never even stirred. A successful, if cautious, adventure.",
+      "type": "END"
+    },
+    {
+      "id": 1400,
+      "text": "You fight bravely but the dragon is too powerful. With your last strength, you plunge your sword into its heart. The beast falls, but so do you.",
+      "type": "END"
+    },
+    {
+      "id": 1500,
+      "text": "You find the magical sword glowing with ancient power. Armed with this weapon, you can defeat the dragon.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Challenge the dragon with the magic sword",
+          "gotoId": 1700
+        }
+      ]
+    },
+    {
+      "id": 1600,
+      "text": "The dragon respects your courage. It offers you a choice: take one piece of treasure and leave in peace, or fight for it all.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Take one treasure and leave",
+          "gotoId": 1300
+        },
+        {
+          "description": "Fight for all the treasure",
+          "gotoId": 1400
+        }
+      ]
+    },
+    {
+      "id": 1700,
+      "text": "The magic sword cuts through the dragon's scales. The beast falls, defeated. You are crowned the Dragon Slayer, hero of the realm!",
+      "type": "END"
+    }
+  ]
+}
